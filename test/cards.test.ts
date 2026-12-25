@@ -176,6 +176,9 @@ describe("a tap", () => {
   it("places an order", async () => {
     await (await draw("checkout", first("checkout"))).getByRole("button", { name: "Place the order" }).click();
     await expectSent("PLACE_ORDER", {});
+    // The cart is empty now, and the card still says what was ordered
+    await update({ cart: { ...first("checkout").cart, lines: [], itemCount: 0, total: "$0.00" } });
+    expect(await page.locator("#card .card-root").innerText()).toContain("$483.00");
   });
 
   it("chooses a room, its dates, and checks the booking", async () => {

@@ -1,0 +1,28 @@
+{
+  "name": "smartcog-horizon-components",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "build": "node scripts/build.mjs",
+    "test": "pnpm build && vitest run",
+    "dev": "pnpm build && node scripts/serve.mjs",
+    "deploy": "pnpm check && pnpm test && wrangler deploy && node scripts/keepPrints.mjs"
+  },
+  "dependencies": {
+    "@smartcog/shared": "git+https://github.com/allthewaylive3/smartcog-chat-back.git#7d562f40fc8dcb04cf5321090d1d6f52f6b09757&path:/packages/shared",
+    "svelte": "5.57.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "7.3.1",
+    "@types/node": "26.6.5",
+    "playwright": "1.66.0",
+    "svelte-check": "4.7.7",
+    "typescript": "6.0.3",
+    "vite": "8.3.5",
+    "vitest": "5.0.5",
+    "wrangler": "4.177.0"
+  }
+}

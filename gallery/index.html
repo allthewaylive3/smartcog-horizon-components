@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SmartCog cards</title>
+    <style>
+      :root { --page: #17181a; --page-ink: #ededea; }
+      body { margin: 0; background: var(--page); color: var(--page-ink); font: 15px/1.5 Poppins, Heebo, system-ui, sans-serif; }
+      header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 14px 20px; background: var(--page); border-block-end: 1px solid #2e3033; }
+      h1 { font-size: 18px; font-weight: 600; margin: 0; margin-inline-end: auto; }
+      header button { min-height: 36px; padding: 0 14px; border: 1px solid #3a3d40; border-radius: 99px; background: none; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+      header button[aria-pressed="true"] { background: var(--page-ink); color: var(--page); }
+      .swatch { width: 26px; min-height: 26px !important; padding: 0 !important; background: var(--swatch) !important; }
+      .swatch[aria-pressed="true"] { outline: 2px solid var(--page-ink); outline-offset: 2px; }
+      main { max-width: 980px; margin: 0 auto; padding: 24px 20px 120px; }
+      section { padding-block: 28px; }
+      h2 { font-size: 14px; font-weight: 500; opacity: .75; margin: 0 0 14px; }
+      output { position: fixed; inset: auto 0 0; padding: 12px 20px; background: #202224; font-family: ui-monospace, monospace; font-size: 13px; overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body>
+    <header><h1>SmartCog cards</h1><span id="languages"></span><span id="colors"></span></header>
+    <main></main>
+    <output>Tap a card's button, and what it sends shows here.</output>
+    <script type="module" src="./gallery.js"></script>
+  </body>
+</html>
